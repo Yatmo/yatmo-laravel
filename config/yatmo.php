@@ -7,7 +7,7 @@ return [
     // Frontend key, the one locked to your domains, embedded in the map iframe.
     'frontend_key' => env('YATMO_FRONTEND_KEY'),
 
-    // Country of your properties: BE, FR, NL, LU, CH, DE, IT, ES, PT, IE, UK, AT, CA, GR, MA, AU, HR, MT, SI, RS, CY, BA, ME, BG, AL
+    // Country of your properties: BE, FR, NL, LU, CH, DE, IT, ES, PT, IE, UK, AT, CA, GR, MA, AU, HR, MT, SI, RS, CY, BA, ME, BG, AL, TN, NO
     'country' => env('YATMO_COUNTRY', 'BE'),
 
     // Language of labels and texts (EN, FR, NL, DE...). Null follows the application locale.

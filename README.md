@@ -5,7 +5,7 @@ Add real estate maps, points of interest and neighbourhood data to Laravel appli
 interactive property map, the nearest schools, nurseries, supermarkets and public transport with real travel
 times, and a written neighbourhood text rendered on the server and cached, so search engines index it with the
 listing. One `.env` line per key, a `Yatmo` facade or an injectable service for the rest of the API (scores,
-isochrones, routes, geocoding, static maps), in 25 countries and 23 languages. Laravel 10 to 13.
+isochrones, routes, geocoding, static maps), in 27 countries and 24 languages. Laravel 10 to 13.
 
 ```bash
 composer require yatmo/laravel
@@ -159,7 +159,7 @@ client uses it.
 | `timeout` | `YATMO_TIMEOUT` | `15` seconds |
 | `map` | | defaults of `<x-yatmo-map>` |
 
-Countries: BE, FR, NL, LU, CH, DE, IT, ES, PT, IE, UK, AT, CA, GR, MA, AU, HR, MT, SI, RS, CY, BA, ME, BG, AL.
+Countries: BE, FR, NL, LU, CH, DE, IT, ES, PT, IE, UK, AT, CA, GR, MA, AU, HR, MT, SI, RS, CY, BA, ME, BG, AL, TN, NO.
 A multi-country site creates one client per country: `new \Yatmo\Client(config('yatmo.key'), 'FR', 'FR')`.
 
 ## Why

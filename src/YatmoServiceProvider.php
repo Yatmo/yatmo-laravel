@@ -25,7 +25,11 @@ final class YatmoServiceProvider extends ServiceProvider
             if ($key === '') {
                 throw new \RuntimeException('Yatmo: set YATMO_KEY in .env (your backend key), see config/yatmo.php');
             }
-            $language = $config['language'] ?: $app->getLocale();
+            $language = strtoupper(substr((string) ($config['language'] ?: $app->getLocale()), 0, 3));
+            // Laravel calls Norwegian Bokmal "nb" and Nynorsk "nn"; Yatmo serves both as NO.
+            if (in_array(preg_replace('/[^A-Z]/', '', $language), ['NB', 'NN'], true)) {
+                $language = 'NO';
+            }
             $transport = $app->bound(TransportInterface::class) ? $app->make(TransportInterface::class) : null;
 
             return new Client($key, (string) $config['country'], strtoupper(substr((string) $language, 0, 3)), $transport, (int) ($config['timeout'] ?? 15));
